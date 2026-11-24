@@ -11,19 +11,83 @@
 */
 
 let maze = [
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
+    "S---#----------------",
+    "-##-#-#############-",
+    "#---#-----#---------#",
+    "#-#######-#-#######-#",
+    "#-------#-#-#-----#-#",
+    "#######-#-#-#-###-#-#",
+    "#-----#-#---#---#-#-#-",
+    "#-###-#-#####-#-#-#-#-",
+    "#-#---#-------#-#---#-",
+    "#-#-###########-###-#-",
+    "#---C-------T-----#-#",
+    "##################-E"
 ];
+
+class Wall {
+  constructor(x,y,z) {
+      this.x = x;
+      this.y = y;
+      this.z = z;
+
+      this.obj = document.createElement("a-box");
+      this.obj.setAttribute("material","src: #wallTexture");
+      this.obj.setAttribute("position",{x:x,y:y,z:z});
+      this.obj.setAttribute("height",2);
+
+      scene.append(this.obj);
+  }
+}
+
+class Crystal{
+  constructor(x,y,z){
+    this.x=x;
+    this.y=y;
+    this.z=z;
+
+    this.obj=document.createElement("a-sphere");
+    this.obj.setAttribute("color","cyan");
+    this.obj.setAttribute("radius",0.5);
+    this.obj.setAttribute("position",{x:x,y:y,z:z});
+
+    scene.append(this.obj);
+  }
+}
+
+class TreeObject {
+  constructor(x,y,z) {
+      this.x = x;
+      this.y = y;
+      this.z = z;
+
+      this.obj = document.createElement("a-cone");
+      this.obj.setAttribute("color","green");
+      this.obj.setAttribute("height",2);
+      this.obj.setAttribute("radius-bottom",0.5);
+      this.obj.setAttribute("position",{x:x,y:y,z:z});
+
+      scene.append(this.obj);
+  }
+}
+
+class Exit {
+  constructor(x,y,z) {
+      this.x = x;
+      this.y = y;
+      this.z = z;
+
+      this.obj = document.createElement("a-cylinder");
+      this.obj.setAttribute("color","yellow");
+      this.obj.setAttribute("radius",0.5);
+      this.obj.setAttribute("height",0.1);
+      this.obj.setAttribute("position",{x:x,y:y,z:z});
+
+      scene.append(this.obj);
+   }
+}
+
+
 
 /* Challenge 2
    Add appropriate classes to use as objects in your map.  Choose characters to represent these objects and position them on the map.   In Challenge 5 and 6, you will generate the map using the character representation of the objects you chose to place in the world. Get Creative!
@@ -33,7 +97,28 @@ let scene;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
-  for(let r = 0; r < maze.length; r++){
+for(let r = 0; r < maze.length; r++) {
+
+  let row = maze[r];
+  let cols = row.split("");
+
+  for(let c = 0; c < cols.length; c++) {
+    if(cols[c] == "#") {
+      new Wall(c,1,r);
+  }
+    else if(cols[c] == "C") {
+      new Crystal(c,2,r);
+}
+    else if(cols[c] == "T") {
+      new TreeObject(c,2,r);
+}
+    else if(cols[c] == "E") {
+      new Exit(c,0.1,r);
+      }
+    }
+  }
+
+});
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
     */ 
@@ -41,6 +126,3 @@ window.addEventListener("DOMContentLoaded",function() {
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
     */
-  }
-
-})
