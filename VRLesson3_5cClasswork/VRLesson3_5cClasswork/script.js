@@ -24,6 +24,11 @@ function loop(){
      above two tasks.
   */
 
+  for(let block of blocks){
+    if(dart && distance(block.obj,dart.obj) < 1){
+      block.obj.setAttribute("opacity",0);
+    }
+  }
   if(dart){
     dart.fly();
   }
@@ -35,8 +40,6 @@ function distance(obj1,obj2){
   let y1 = obj1.object3D.position.y;
   let z1 = obj1.object3D.position.z;
   let x2 = obj2.object3D.position.x;
-  let y2 = obj2.object3D.position.y;
-  let z2 = obj2.object3D.position.z;
 
   let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
   return d;
